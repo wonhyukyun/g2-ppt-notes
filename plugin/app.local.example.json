@@ -1,0 +1,7 @@
+{
+  "_comment": "app.local.json 으로 복사해서 내 PC 서버 주소(Tailscale 등)를 넣으세요. pack 할 때 whitelist에 더해집니다.",
+  "whitelist": [
+    "http://100.x.x.x:8790",
+    "https://my-mac.tailnet-name.ts.net"
+  ]
+}

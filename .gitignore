@@ -1,0 +1,29 @@
+# 의존성 · 빌드 결과
+node_modules/
+plugin/dist/
+*.ehpk
+.app.pack.json
+ios-bridge/build/
+ios-bridge/build-sim/
+ios-bridge/build-device/
+ios-bridge/*.xcodeproj/
+clicker-mac/build/
+clicker-mac/*.xcodeproj/
+clicker-windows/bin/
+clicker-windows/obj/
+DerivedData/
+xcuserdata/
+
+# 내 환경 전용 (개인 주소·토큰) — 올리지 않음
+server/.token
+plugin/app.local.json
+plugin/.env.local
+.env
+.env.*
+!.env.example
+
+# 도구 · OS
+.omc/
+**/.omc/
+.DS_Store
+*.log

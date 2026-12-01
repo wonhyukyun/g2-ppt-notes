@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key><string>en</string>
+	<key>CFBundleDisplayName</key><string>EvenPptBridge</string>
+	<key>CFBundleExecutable</key><string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key><string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+	<key>CFBundleName</key><string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key><string>APPL</string>
+	<key>CFBundleShortVersionString</key><string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key><string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>LSRequiresIPhoneOS</key><true/>
+	<!-- EvenPptNotes 플러그인이 pptbridge:// 로 이 앱을 띄운다 -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key><string>EvenPptBridge</string>
+			<key>CFBundleURLSchemes</key><array><string>pptbridge</string></array>
+		</dict>
+	</array>
+	<key>UILaunchScreen</key><dict/>
+	<!-- 외장 모니터에 미러링 대신 슬라이드 전용 화면을 띄우기 위한 scene 설정 -->
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key><true/>
+		<!-- 외장 모니터 전용 장면을 정적으로도 선언 (실제 기기에서 iOS가 Info.plist를 보고 결정하는 경우 대비) -->
+		<key>UISceneConfigurations</key>
+		<dict>
+			<key>UIWindowSceneSessionRoleExternalDisplayNonInteractive</key>
+			<array>
+				<dict>
+					<key>UISceneConfigurationName</key><string>External Display</string>
+					<key>UISceneDelegateClassName</key><string>$(PRODUCT_MODULE_NAME).ExternalSceneDelegate</string>
+				</dict>
+			</array>
+		</dict>
+	</dict>
+	<key>UIApplicationSupportsIndirectInputEvents</key><true/>
+	<key>UISupportedInterfaceOrientations</key>
+	<array><string>UIInterfaceOrientationPortrait</string></array>
+	<!-- 발표 중 Even 앱이 앞에 있어도 중계가 멈추지 않도록 무음 오디오로 백그라운드 유지 -->
+	<key>UIBackgroundModes</key>
+	<array><string>audio</string><string>bluetooth-peripheral</string></array>
+	<!-- 클리커 모드: PC·Mac의 EvenPptClicker 앱과 블루투스로 연결 -->
+	<key>NSBluetoothAlwaysUsageDescription</key><string>클리커 모드에서 PC·Mac의 EvenPptClicker 앱과 블루투스로 연결해 슬라이드를 넘기고 커서를 움직입니다.</string>
+</dict>
+</plist>

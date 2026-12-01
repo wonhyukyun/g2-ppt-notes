@@ -1,0 +1,25 @@
+{
+  "package_id": "com.wonhyuk.g2pptnotes",
+  "edition": "202601",
+  "name": "EvenPptNotes",
+  "version": "0.9.3",
+  "min_app_version": "2.2.10",
+  "min_sdk_version": "0.0.16",
+  "entrypoint": "index.html",
+  "permissions": [
+    {
+      "name": "network",
+      "desc": "PC의 EvenPptNotes 서버(Tailscale·USB 보조 앱), 같은 폰의 EvenPptBridge 앱(외장 모니터 발표), 또는 사용자가 배포한 Google Apps Script 웹 앱에 접속해 발표자 노트와 슬라이드 이미지를 주고받습니다.",
+      "whitelist": [
+        "http://127.0.0.1:8790",
+        "http://127.0.0.1:8792",
+        "https://script.google.com",
+        "https://script.googleusercontent.com"
+      ]
+    }
+  ],
+  "supported_languages": [
+    "ko",
+    "en"
+  ]
+}

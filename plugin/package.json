@@ -1,0 +1,24 @@
+{
+  "name": "g2-ppt-notes-plugin",
+  "private": true,
+  "version": "0.9.3",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "test": "node --test test/",
+    "simulate": "evenhub-simulator http://localhost:8790/",
+    "pack": "npm run build && node pack.mjs"
+  },
+  "dependencies": {
+    "@evenrealities/even_hub_sdk": "^0.0.16",
+    "fflate": "^0.8.3",
+    "pdfjs-dist": "^4.10.38"
+  },
+  "devDependencies": {
+    "@evenrealities/evenhub-cli": "^0.2.0",
+    "@evenrealities/evenhub-simulator": "^0.9.5",
+    "typescript": "~5.6.0",
+    "vite": "^5.4.0"
+  }
+}
