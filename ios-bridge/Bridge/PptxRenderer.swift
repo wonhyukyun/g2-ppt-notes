@@ -86,10 +86,11 @@ final class PptxRenderer: NSObject, WKNavigationDelegate {
             }
             FileLog.write("pptx render: W=\(j["W"] ?? "") H=\(j["H"] ?? "") nodes=\(j["n"] ?? "") boxes=\(boxes.count) expected=\(self.expected) first=\(boxes.prefix(3))")
             if boxes.isEmpty, tries == 0, let dump = j["dump"] as? [String] { FileLog.write("pptx dom:\n" + dump.joined(separator: "\n")) }
-            let rects = boxes.compactMap { b -> CGRect? in
+            let all = boxes.compactMap { b -> CGRect? in
                 guard b.count >= 4, let x = b[0] as? Double, let y = b[1] as? Double, let bw = b[2] as? Double, let bh = b[3] as? Double else { return nil }
                 return CGRect(x: x, y: y, width: bw, height: bh)
             }
+            let rects = Self.slideRects(all, expected: self.expected)
             if rects.count < self.expected, tries > 0 {
                 // 아직 다 안 그려졌을 수 있다
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1) { self.probe(tries: tries - 1) }
@@ -98,6 +99,25 @@ final class PptxRenderer: NSObject, WKNavigationDelegate {
             guard !rects.isEmpty else { return self.finish(nil, why: "no slides") }
             self.makePDF(rects)
         }
+    }
+
+    /// 찾은 사각형 중 슬라이드만 고른다: 슬라이드는 모두 같은 크기이므로 (반올림한) 크기가 같은 묶음 중
+    /// 개수가 슬라이드 수에 가장 가까운 묶음을 쓴다. 위에서 아래 순서로.
+    static func slideRects(_ all: [CGRect], expected: Int) -> [CGRect] {
+        var groups: [String: [CGRect]] = [:]
+        for r in all { groups["\(Int(r.width / 4))x\(Int(r.height / 4))", default: []].append(r) }
+        let sizes = groups.map { "\($0.key):\($0.value.count)" }.sorted().joined(separator: " ")
+        FileLog.write("pptx render: groups \(sizes)")
+        guard let best = groups.values.min(by: { a, b in
+            let da = abs(a.count - expected), db = abs(b.count - expected)
+            return da != db ? da < db : a.count > b.count
+        }) else { return [] }
+        // 같은 자리에 겹쳐 그려진 요소(한 슬라이드의 여러 겹)는 하나로. WebKit은 숨긴 슬라이드를 그리지 않는다
+        var out: [CGRect] = []
+        for r in best.sorted(by: { $0.minY < $1.minY }) where out.last.map({ abs($0.minY - r.minY) > 4 }) ?? true {
+            out.append(r)
+        }
+        return out
     }
 
     /// 슬라이드 사각형마다 한 쪽씩 PDF로
