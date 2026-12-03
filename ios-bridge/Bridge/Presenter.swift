@@ -15,6 +15,10 @@ final class Presenter: ObservableObject {
 
     // 발표 파일
     @Published private(set) var docName = ""
+    /// 이 앱에서 직접 연 .pptx 의 슬라이드 (제목·노트·숨김). 플러그인이 없을 때 노트를 여기서 보여 준다
+    @Published private(set) var deck: [DeckSlide] = []
+    @Published private(set) var deckName = ""
+    @Published private(set) var rendering = false // pptx 슬라이드 그림 만드는 중
     @Published private(set) var pageCount = 0
     @Published private(set) var page = 1 // 1부터
 
@@ -60,8 +64,19 @@ final class Presenter: ObservableObject {
 
     private static let fileURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
         .appendingPathComponent("presentation.pdf")
+    private static let pptxURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        .appendingPathComponent("presentation.pptx")
 
     private init() {
+        // 지난번에 연 pptx (노트)
+        let pptxName = UserDefaults.standard.string(forKey: "pptxName") ?? ""
+        if !pptxName.isEmpty, let d = try? Pptx.read(Presenter.pptxURL) {
+            deck = d
+            deckName = pptxName
+            pageCount = visibleCount
+            page = min(max(1, UserDefaults.standard.integer(forKey: "pdfPage")), max(1, pageCount))
+            if pageCount > 0 { DispatchQueue.main.async { self.setPage(self.page) } }
+        }
         // 지난번 발표 파일로 바로 시작
         let name = UserDefaults.standard.string(forKey: "pdfName") ?? ""
         if !name.isEmpty, let d = PDFDocument(url: Presenter.fileURL) {
@@ -69,6 +84,7 @@ final class Presenter: ObservableObject {
             docName = name
             docSize = (try? Presenter.fileURL.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0
             pageCount = d.pageCount
+            if !deck.isEmpty && !deckMatches(d.pageCount) { deck = []; deckName = "" }
             page = min(max(1, UserDefaults.standard.integer(forKey: "pdfPage")), d.pageCount)
             // 미리보기와 슬라이드 번호를 바로 그린다 (플러그인이 붙기 전에도 보이도록)
             DispatchQueue.main.async { self.setPage(self.page) }
@@ -77,16 +93,96 @@ final class Presenter: ObservableObject {
 
     // MARK: - 파일
 
-    /// 이 앱에서 직접 고른 PDF (보안 범위 URL)
+    /// 이 앱에서 직접 고른 PDF·PPTX (파일 앱·공유·파일 선택)
     func open(url: URL) {
         let ok = url.startAccessingSecurityScopedResource()
         defer { if ok { url.stopAccessingSecurityScopedResource() } }
+        if url.pathExtension.lowercased() == "pptx" { return openPptx(url) }
         do {
             let data = try Data(contentsOf: url)
             load(data: data, name: url.lastPathComponent)
             sendState()
         } catch {
             log(L("PDF를 열지 못했습니다: %@", error.localizedDescription))
+        }
+    }
+
+    // MARK: - PPTX (Even G2 없이 이 앱만으로 슬라이드 노트 보기)
+
+    /// 숨기지 않은 슬라이드 수 (발표할 때 보이는 슬라이드)
+    private var visibleCount: Int { deck.filter { !$0.hidden }.count }
+
+    /// PDF 쪽수가 이 pptx 와 맞는지 (숨김 포함 전체, 또는 숨김 뺀 수)
+    private func deckMatches(_ pdfPages: Int) -> Bool { pdfPages == deck.count || pdfPages == visibleCount }
+
+    /// 지금 쪽(1부터)에 해당하는 pptx 슬라이드
+    private func deckSlide(_ p: Int) -> DeckSlide? {
+        guard !deck.isEmpty else { return nil }
+        let list = (doc != nil && doc!.pageCount == deck.count) ? deck : deck.filter { !$0.hidden }
+        return p >= 1 && p <= list.count ? list[p - 1] : nil
+    }
+
+    private func openPptx(_ url: URL) {
+        let name = url.lastPathComponent
+        do {
+            let tmp = Presenter.pptxURL.appendingPathExtension("tmp")
+            try? FileManager.default.removeItem(at: tmp)
+            try FileManager.default.copyItem(at: url, to: tmp)
+            let slides = try Pptx.read(tmp)
+            _ = try FileManager.default.replaceItemAt(Presenter.pptxURL, withItemAt: tmp)
+            UserDefaults.standard.set(name, forKey: "pptxName")
+            // 예전 PDF는 다른 발표일 수 있으니 내려놓고, 슬라이드 그림은 새로 만든다
+            doc = nil; docName = ""; docSize = 0
+            UserDefaults.standard.removeObject(forKey: "pdfName")
+            deck = slides
+            deckName = name
+            pageCount = visibleCount
+            page = 0
+            setPage(1)
+            let hidden = slides.count - visibleCount
+            log(hidden > 0 ? L("발표 파일: %@ (슬라이드 %d장, 숨김 %d장 제외)", name, visibleCount, hidden)
+                           : L("발표 파일: %@ (슬라이드 %d장)", name, visibleCount))
+            renderPptx(name: name)
+            sendState()
+        } catch {
+            log(L("PPTX를 열지 못했습니다: %@", error.localizedDescription))
+        }
+    }
+
+    /// 슬라이드 그림(폰 미리보기·외장 모니터용)을 WebKit으로 만든다. 안 되면 노트만으로도 쓸 수 있다
+    private func renderPptx(name: String) {
+        rendering = true
+        let total = deck.count
+        MainActor.assumeIsolated {
+        PptxRenderer.render(Presenter.pptxURL, slides: total) { [weak self] pdf in
+            guard let self else { return }
+            self.rendering = false
+            guard self.deckName == name else { return } // 그사이 다른 파일을 열었음
+            guard let pdf, let data = pdf.dataRepresentation(), self.deckMatches(pdf.pageCount) else {
+                self.log(L("슬라이드 그림을 만들지 못했습니다. 노트만 보여 줍니다 (같은 발표의 PDF를 열면 그림도 나옵니다)"))
+                return
+            }
+            // 숨김 슬라이드까지 그려졌으면 숨김을 빼고 쓴다 (발표 순서와 맞추기)
+            var use = pdf
+            if pdf.pageCount == self.deck.count && self.visibleCount != self.deck.count {
+                let v = PDFDocument()
+                for (i, s) in self.deck.enumerated() where !s.hidden { if let pg = pdf.page(at: i) { v.insert(pg, at: v.pageCount) } }
+                use = v
+            }
+            let pdfName = (name as NSString).deletingPathExtension + ".pdf"
+            let bytes = use.dataRepresentation() ?? data
+            try? bytes.write(to: Presenter.fileURL, options: .atomic)
+            UserDefaults.standard.set(pdfName, forKey: "pdfName")
+            self.doc = use
+            self.docName = pdfName
+            self.docSize = bytes.count
+            self.pageCount = use.pageCount
+            let cur = self.page
+            self.page = 0
+            self.setPage(cur)
+            self.log(L("슬라이드 그림 %d장 준비됨", use.pageCount))
+            self.sendState()
+        }
         }
     }
 
@@ -98,7 +194,13 @@ final class Presenter: ObservableObject {
             self.doc = d
             self.docName = name
             self.docSize = data.count
+            // 열어 둔 pptx 와 쪽수가 안 맞으면 다른 발표: pptx 노트는 내려놓는다
+            if !self.deck.isEmpty && !self.deckMatches(d.pageCount) {
+                self.deck = []; self.deckName = ""
+                UserDefaults.standard.removeObject(forKey: "pptxName")
+            }
             self.pageCount = d.pageCount
+            self.page = 0
             self.setPage(1)
             self.log(L("발표 파일: %@ (%d쪽)", name, d.pageCount))
         }
@@ -152,7 +254,10 @@ final class Presenter: ObservableObject {
         }
         if !pluginConnected {
             slideLabel = "\(page) / \(pageCount)"
-            title = ""; notes = ""; noteInfo = ""; canNoteUp = false; canNoteDown = false
+            // 직접 연 pptx 가 있으면 그 노트를 보여 준다 (안경 없이도)
+            let s = deckSlide(page)
+            title = s?.title ?? ""; notes = s?.notes ?? ""
+            noteInfo = ""; canNoteUp = false; canNoteDown = false
         }
     }
 

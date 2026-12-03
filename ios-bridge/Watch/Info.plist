@@ -12,6 +12,7 @@
 	<key>CFBundleShortVersionString</key><string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key><string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>WKApplication</key><true/>
+	<key>WKBackgroundModes</key><array><string>physical-therapy</string></array>
 	<key>WKCompanionAppBundleIdentifier</key><string>com.aikamisama.g2pptbridge</string>
 </dict>
 </plist>

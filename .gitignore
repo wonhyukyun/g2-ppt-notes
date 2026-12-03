@@ -6,6 +6,7 @@ plugin/dist/
 ios-bridge/build/
 ios-bridge/build-sim/
 ios-bridge/build-device/
+ios-bridge/build-watch/
 ios-bridge/*.xcodeproj/
 clicker-mac/build/
 clicker-mac/*.xcodeproj/

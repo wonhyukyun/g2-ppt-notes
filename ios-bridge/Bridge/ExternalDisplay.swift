@@ -3,6 +3,13 @@ import UIKit
 
 /// 외장 모니터가 연결되면 iOS가 미러링 대신 이 장면(scene)을 모니터에 띄운다.
 final class AppDelegate: NSObject, UIApplicationDelegate {
+    /// 워치가 메시지로 이 앱을 백그라운드에서 깨울 때는 화면(onAppear)이 안 뜨므로 여기서 워치 연결을 연다
+    func application(_ application: UIApplication,
+                     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        WatchLink.shared.start()
+        return true
+    }
+
     func application(_ application: UIApplication,
                      configurationForConnecting session: UISceneSession,
                      options: UIScene.ConnectionOptions) -> UISceneConfiguration {

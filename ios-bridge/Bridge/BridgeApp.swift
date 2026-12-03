@@ -34,6 +34,16 @@ struct BridgeApp: App {
                     presenter.start()
                     ExternalDisplay.shared.start()
                     WatchLink.shared.start()
+                    #if DEBUG
+                    // 시뮬레이터 시험용: -openFile /경로/파일.pptx
+                    if let i = ProcessInfo.processInfo.arguments.firstIndex(of: "-openFile"),
+                       i + 1 < ProcessInfo.processInfo.arguments.count {
+                        let path = ProcessInfo.processInfo.arguments[i + 1]
+                        // 상대 경로는 앱의 Documents 기준 (실기기 시험용)
+                        let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+                        presenter.open(url: path.hasPrefix("/") ? URL(fileURLWithPath: path) : docs.appendingPathComponent(path))
+                    }
+                    #endif
                     clicker.onLog = { relay.note($0) }
                     clicker.setRunning(pcMode == "clicker")
                     relay.start()
@@ -46,6 +56,12 @@ struct BridgeApp: App {
                 .onChange(of: pcMode) { clicker.setRunning($0 == "clicker") }
                 // pptbridge://present : EvenPptNotes 에서 파일을 열면 이 앱의 발표 화면으로
                 .onOpenURL { url in
+                    // 파일 앱·공유 시트에서 "EvenPptBridge로 열기"
+                    if url.isFileURL {
+                        tab = "present"
+                        presenter.open(url: url)
+                        return
+                    }
                     if url.host == "present" { tab = "present" }
                     presenter.note(L("EvenPptNotes에서 열림: %@", url.absoluteString))
                     presenter.start()

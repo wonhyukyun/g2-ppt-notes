@@ -9,6 +9,7 @@ struct PPTRemoteApp: App {
     @StateObject private var link = PhoneLink()
     @StateObject private var timer = PresoTimer()
     @StateObject private var flick = WristFlick()
+    @StateObject private var session = PresentSession()
     @AppStorage("flick") private var flickOn = false
     @AppStorage("flickReverse") private var flickReverse = false
     @Environment(\.scenePhase) private var phase
@@ -28,16 +29,22 @@ struct PPTRemoteApp: App {
             }
             .onChange(of: flickOn) { _ in updateFlick() }
             .onChange(of: flickReverse) { _ in updateFlick() }
-            .onChange(of: phase) { _ in updateFlick() }
+            .onChange(of: session.running) { _ in updateFlick() }
+            .onChange(of: phase) { p in updateFlick(); if p == .active { link.sync() } }
         }
     }
 
     /// 손목 튕기기: 앱이 앞에 있고 설정이 켜져 있을 때만 센서 사용
-    private func updateFlick() { flick.setActive(flickOn && phase == .active, reverse: flickReverse) }
+    /// 켜져 있으면 확장 실행 세션으로 손목을 비틀어 화면이 꺼져도 계속 감지·전송한다
+    private func updateFlick() {
+        session.update(want: flickOn, active: phase == .active)
+        flick.setActive(flickOn && (phase == .active || session.running), reverse: flickReverse)
+    }
 }
 
 final class PhoneLink: NSObject, ObservableObject, WCSessionDelegate {
     @Published var reachable = false
+    private var lastError = 0 // 마지막 전송 실패 코드 (WCError, 문제 확인용)
     @Published var doc = false
     @Published var plugin = false
     @Published var monitor = false
@@ -63,20 +70,36 @@ final class PhoneLink: NSObject, ObservableObject, WCSessionDelegate {
         #endif
     }
 
+    /// isReachable 이 잠깐 false 여도 보내 본다: 워치 앱이 앞에 있을 때 보내는 메시지는
+    /// iPhone 앱이 백그라운드에 있거나 멈춰 있어도 깨워서 전달된다. 실패하면 잠깐 뒤 한 번 더.
     func send(_ action: String) {
         let s = WCSession.default
-        guard s.activationState == .activated, s.isReachable else {
+        guard s.activationState == .activated else {
+            s.activate()
             WKInterfaceDevice.current().play(.failure)
             show(L("iPhone의 EvenPptBridge를 열어 두세요"))
             return
         }
         WKInterfaceDevice.current().play(action == "next" || action == "prev" ? .click : .directionUp)
-        s.sendMessage(["action": action], replyHandler: { [weak self] st in
-            DispatchQueue.main.async { self?.apply(st) }
-        }, errorHandler: { [weak self] _ in
+        deliver(action, retry: 2)
+    }
+
+    private func deliver(_ action: String, retry: Int) {
+        WCSession.default.sendMessage(["action": action], replyHandler: { [weak self] st in
             DispatchQueue.main.async {
-                WKInterfaceDevice.current().play(.failure)
-                self?.show(L("전송 실패 · 다시 눌러 주세요"))
+                self?.reachable = true
+                self?.apply(st)
+            }
+        }, errorHandler: { [weak self] err in
+            DispatchQueue.main.async {
+                guard let self else { return }
+                self.lastError = (err as NSError).code
+                if retry > 0 {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { self.deliver(action, retry: retry - 1) }
+                } else {
+                    WKInterfaceDevice.current().play(.failure)
+                    self.show(L("iPhone의 EvenPptBridge를 열어 두세요") + " (\(self.lastError))")
+                }
             }
         })
     }
@@ -112,9 +135,10 @@ final class PhoneLink: NSObject, ObservableObject, WCSessionDelegate {
     /// iPhone에 지금 상태를 달라고 한다 (답장으로 받음)
     func sync() {
         let s = WCSession.default
-        guard s.activationState == .activated, s.isReachable else { return }
+        guard s.activationState == .activated else { return }
+        // 연결이 안 보여도 보내 본다 (iPhone 앱을 깨운다). 답이 오면 연결된 것.
         s.sendMessage(["action": "sync"], replyHandler: { [weak self] st in
-            DispatchQueue.main.async { self?.apply(st) }
+            DispatchQueue.main.async { self?.reachable = true; self?.apply(st) }
         }, errorHandler: nil)
     }
 

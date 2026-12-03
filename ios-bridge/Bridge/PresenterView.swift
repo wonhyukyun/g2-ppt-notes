@@ -1,6 +1,10 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
+extension UTType {
+    static let pptx = UTType("org.openxmlformats.presentationml.presentation") ?? UTType(filenameExtension: "pptx")!
+}
+
 /// 폰 화면: 넘기기 버튼과 노트 (슬라이드 전체화면은 모니터에만)
 struct PresenterView: View {
     @ObservedObject var p: Presenter
@@ -13,7 +17,7 @@ struct PresenterView: View {
                 pill(p.externalSize.map { L("모니터 %d×%d", Int($0.width), Int($0.height)) } ?? L("모니터 없음"), p.externalSize != nil)
                 pill(p.pluginConnected ? L("안경 노트 연결") : L("안경 노트 없음"), p.pluginConnected)
                 Spacer()
-                Button { picking = true } label: { Label("PDF", systemImage: "folder") }
+                Button { picking = true } label: { Label(L("열기"), systemImage: "folder") }
                     .buttonStyle(.bordered)
             }
 
@@ -30,7 +34,7 @@ struct PresenterView: View {
                 VStack(spacing: 10) {
                     Image(systemName: "rectangle.on.rectangle").font(.system(size: 44)).foregroundStyle(.secondary)
                     Text(p.receiving ? L("EvenPptNotes에서 PDF 받는 중…") : L("발표 파일이 없습니다")).font(.headline)
-                    Text("Even 앱의 EvenPptNotes에서 .pdf를 열어 두면 자동으로 받아 옵니다. 또는 위의 PDF 버튼으로 직접 고르세요.")
+                    Text(L("위의 열기 버튼으로 .pptx(슬라이드 노트) 또는 .pdf를 고르세요. Even G2 없이도 이 앱에서 노트를 보며 발표할 수 있습니다. Even 앱의 EvenPptNotes에서 연 파일은 자동으로 받아 옵니다."))
                         .font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center)
                 }
                 .padding()
@@ -38,10 +42,10 @@ struct PresenterView: View {
             } else {
                 // 현재 / 다음 슬라이드
                 HStack(alignment: .top, spacing: 8) {
-                    slide(p.previewImage).frame(maxWidth: .infinity)
+                    slide(p.previewImage, title: p.title).frame(maxWidth: .infinity)
                     VStack(alignment: .leading, spacing: 4) {
                         Text("다음").font(.caption2).foregroundStyle(.secondary)
-                        slide(p.nextImage).opacity(0.85)
+                        slide(p.nextImage, title: "").opacity(0.85)
                     }
                     .frame(width: 110)
                 }
@@ -55,7 +59,7 @@ struct PresenterView: View {
 
                 // 노트 (플러그인이 보내 준 지금 안경에 떠 있는 페이지)
                 ScrollView {
-                    Text(p.notes.isEmpty ? (p.pluginConnected ? L("(노트 없음)") : L("Even 앱에서 EvenPptNotes를 열면 노트가 여기에도 나옵니다")) : p.notes)
+                    Text(p.notes.isEmpty ? (p.pluginConnected || !p.deck.isEmpty ? L("(노트 없음)") : L("Even 앱에서 EvenPptNotes를 열거나, 위의 열기 버튼으로 .pptx를 고르면 노트가 여기에 나옵니다")) : p.notes)
                         .font(.body)
                         .foregroundStyle(p.notes.isEmpty ? .secondary : .primary)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -79,15 +83,22 @@ struct PresenterView: View {
         }
         .padding(.horizontal, 12)
         .padding(.bottom, 8)
-        .fileImporter(isPresented: $picking, allowedContentTypes: [.pdf]) { r in
+        .fileImporter(isPresented: $picking, allowedContentTypes: [.pdf, .pptx]) { r in
             if case let .success(url) = r { p.open(url: url) }
         }
     }
 
-    private func slide(_ img: UIImage?) -> some View {
+    private func slide(_ img: UIImage?, title: String) -> some View {
         ZStack {
             Color.black
-            if let img { Image(uiImage: img).resizable().scaledToFit() }
+            if let img {
+                Image(uiImage: img).resizable().scaledToFit()
+            } else if p.rendering {
+                ProgressView()
+            } else if !title.isEmpty {
+                // 슬라이드 그림이 없으면 제목만
+                Text(title).font(.headline).multilineTextAlignment(.center).padding(8).minimumScaleFactor(0.5)
+            }
         }
         .aspectRatio(16 / 9, contentMode: .fit)
         .clipShape(RoundedRectangle(cornerRadius: 6))

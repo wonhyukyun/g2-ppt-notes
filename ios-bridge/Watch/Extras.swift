@@ -41,6 +41,38 @@ final class WristFlick: ObservableObject {
     }
 }
 
+// MARK: - 발표 세션: 손목 튕기기를 켜 두면 손목을 비틀어 화면이 꺼져도 앱이 계속 돌게 한다
+
+/// 손목을 비틀면 워치가 "손목 내림"으로 보고 앱을 비활성으로 돌려서 iPhone으로 보내기가 실패한다.
+/// 확장 실행 세션(physical-therapy, 최대 1시간)을 켜 두면 그동안 센서와 iPhone 연결이 계속 산다.
+final class PresentSession: NSObject, ObservableObject, WKExtendedRuntimeSessionDelegate {
+    private var session: WKExtendedRuntimeSession?
+    @Published private(set) var running = false
+    var wanted = false
+
+    /// 앱이 앞에 있을 때만 시작할 수 있다
+    func update(want: Bool, active: Bool) {
+        wanted = want
+        if !want { session?.invalidate(); return }
+        guard active, session == nil || session?.state == .invalid else { return }
+        let s = WKExtendedRuntimeSession()
+        s.delegate = self
+        s.start()
+        session = s
+    }
+
+    func extendedRuntimeSessionDidStart(_ s: WKExtendedRuntimeSession) {
+        DispatchQueue.main.async { self.running = true }
+    }
+    func extendedRuntimeSessionWillExpire(_ s: WKExtendedRuntimeSession) {}
+    func extendedRuntimeSession(_ s: WKExtendedRuntimeSession, didInvalidateWith reason: WKExtendedRuntimeSessionInvalidationReason, error: Error?) {
+        DispatchQueue.main.async {
+            self.running = false
+            if self.session === s { self.session = nil }
+        }
+    }
+}
+
 // MARK: - 발표 타이머: 정한 시간에서 거꾸로 세고, 경고 시점·1분 전·시간 끝에 손목 진동
 
 /// 진동은 알림으로 예약해 두어서 손목을 내려 앱이 뒤로 가도 울린다.
@@ -178,7 +210,14 @@ struct SettingsView: View {
                 Toggle(L("손목 튕기기"), isOn: $flick)
                 if flick { Toggle(L("방향 반대로"), isOn: $flickReverse) }
             } footer: {
-                Text(L("손목을 빠르게 바깥으로 비틀면 다음, 안쪽으로 비틀면 이전 슬라이드입니다."))
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(L("손목을 빠르게 바깥으로 비틀면 다음, 안쪽으로 비틀면 이전 슬라이드입니다."))
+                    // watchOS 26+ 시스템 손목 튕기기가 같은 동작으로 앱을 닫고 시계 화면으로 보낸다
+                    if flick {
+                        Text(L("시계 화면으로 돌아가 버리면 워치의 설정 → 제스처 → 손목 튕기기를 끄세요."))
+                            .foregroundStyle(.orange)
+                    }
+                }
             }
             Section {
                 HStack {
