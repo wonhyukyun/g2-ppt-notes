@@ -47,17 +47,17 @@ Open a file saved on the iPhone directly in the app, with no links or setup.
 
 EvenPptBridge reads .pptx files itself, so you can present while reading your notes on the phone, without Even G2 or EvenPptNotes.
 
-1. In the **Present** tab of EvenPptBridge, tap **Open** (열기) and pick a .pptx or .pdf. You can also long-press a file in the Files app or a share sheet and choose **Open in EvenPptBridge**.
+1. On the **Present** screen of EvenPptBridge, tap **Open File** (folder icon, top right) and pick a .pptx or .pdf. You can also long-press a file in the Files app or a share sheet and choose **Open in EvenPptBridge**.
 2. When you open a .pptx, slide titles and notes appear right away and the app starts making slide images. Once they are ready, they are used for the phone preview (current and next slide) and for the external monitor.
-3. Change slides with ◀ Prev · Next ▶, the Apple Watch, or a Bluetooth presenter. The phone shows the full notes of the current slide (scroll if they are long).
+3. Change slides with **Previous** · **Next**, the Apple Watch, or a Bluetooth presenter. The phone shows the full notes of the current slide (scroll if they are long).
 
 - Hidden slides are left out.
 - Slide images are drawn with the Office document preview built into iOS, so they can look slightly different from PowerPoint. If the images cannot be made, only the notes are shown (a message is written to the log).
 - If you need an exact picture, **open the .pptx first, then the .pdf of the same presentation**. The PDF provides the slide screen and the .pptx provides the notes. The PDF page count must equal either the total number of slides in the .pptx or the number without hidden slides. Otherwise it is treated as a different presentation and the .pptx notes are dropped. In the other direction, opening a new .pptx drops the previous PDF.
 - If you open only a .pdf, only the slide screen is shown. Reading PDF comments as notes is available in EvenPptNotes only.
-- The ▲ Notes · Notes ▼ buttons turn pages of the glasses notes, so they are enabled only while EvenPptNotes is connected.
+- The **Notes** up/down buttons turn pages of the glasses notes, so they appear only while EvenPptNotes is connected and the notes of the current slide have two or more pages.
 - The last opened file and position are remembered, so the app resumes from there.
-- Turn on **Keep screen on** to stop the phone from locking during the presentation. It is always on while an external monitor is connected.
+- Tap the gear icon (top left) to open **Settings**. Turn on **Keep screen on** to stop the phone from locking during the presentation (it is always on while an external monitor is connected). Settings also has **Keep running in background**, **Use beta features** (shows the PC link tab, see "PC · Mac link (beta)"), and the **Log**.
 - If you later open EvenPptNotes in the Even app, it connects automatically, and from then on EvenPptNotes is the reference for the position.
 
 ## Slides and notes from a single PDF (PDF comments)
@@ -84,9 +84,9 @@ Connect the iPhone to a monitor or projector with a USB-C or HDMI adapter and **
 
 1. Install EvenPptBridge (see "Installing EvenPptBridge" below, 0.2.0 or later).
 2. In EvenPptNotes in the Even app, open the presentation .pptx and .pdf with 📂.
-3. Open EvenPptBridge and EvenPptNotes hands the PDF over automatically. You can also open a .pdf or .pptx yourself with the **Open** (열기) button in Bridge (for use without glasses, see "Presenting with EvenPptBridge alone" above).
+3. Open EvenPptBridge and EvenPptNotes hands the PDF over automatically. You can also open a .pdf or .pptx yourself with **Open File** in Bridge (for use without glasses, see "Presenting with EvenPptBridge alone" above).
 4. Connect the monitor and present **with EvenPptBridge on screen**. The phone does not auto-lock while a monitor is connected.
-   - Phone: ◀ Prev · Next ▶ · ▲ Notes · Notes ▼, previews of the current and next slide
+   - Phone: Previous · Next, Notes up/down, previews of the current and next slide
    - Glasses: wherever you change slides — tap, ring, or phone buttons — the monitor slide and the glasses notes move together.
 
 - EvenPptNotes is the reference for the position. Bridge buttons send commands to EvenPptNotes, which skips hidden slides and sends the result to the monitor.
@@ -195,7 +195,7 @@ Every feature that connects to a PC or Mac is **beta**. The default "Files on ph
 | **Clicker mode** | The iPhone as a presentation remote and air mouse for a PC or Mac | EvenPptClicker (Mac · Windows) |
 
 - To use PC link mode in EvenPptNotes, turn on **Use beta features** (베타 기능 사용) in settings (⚙︎) and set the mode to **PC link** (PC 연결). Opening the plugin from the QR code printed by the server selects PC link mode automatically.
-- In EvenPptBridge, the **PC link** tab has **Server mode** (USB relay) and **Clicker mode**.
+- In EvenPptBridge, turn on **Settings (gear icon) → Use beta features** first. The **PC link** tab then appears, with **Server mode** (USB relay) and **Clicker mode**. While the setting is off, the tab is hidden and the app opens neither the relay ports nor the clicker's USB and Bluetooth connections.
 
 ### Linking with PowerPoint on a Mac (PC link mode)
 
@@ -230,11 +230,11 @@ On a laptop with no network you can connect the iPhone with **a USB cable alone*
 
 - The laptop server finds a USB-connected iPhone automatically and keeps two connections open to EvenPptBridge (port 8791 on the phone).
 - If the plugin cannot reach the saved server address, it tries `http://127.0.0.1:8790` (EvenPptBridge) automatically. You can also set it with the **Use USB helper app address** button (USB 보조 앱 주소 넣기) in settings.
-- EvenPptBridge plays silent audio so that it is not suspended while the Even app is in front. "Keep running in background" must be on in the app.
+- EvenPptBridge plays silent audio so that it is not suspended while the Even app is in front. **Keep running in background** must be on in the app's Settings.
 
 #### Steps when presenting
 
-1. Open **EvenPptBridge** on the iPhone and choose the **PC link** tab → **Server mode**. It is ready when you see "Relay port: Open".
+1. Open **EvenPptBridge** on the iPhone, turn on **Settings → Use beta features**, and choose the **PC link** tab → **Server mode**. It is ready when you see "Relay port: Open".
 2. Connect the iPhone to the laptop with USB. The first time, tap "Trust This Computer" on the phone.
 3. Start the server on the laptop (`./start.sh`). It is ready when the terminal prints `[usb] iPhone 연결됨` and `[usb] 보조 앱 연결됨`.
 4. Open EvenPptNotes in the Even app. The first time, turn on **Use beta features** in settings, set the mode to **PC link**, and enter the server address `http://127.0.0.1:8790` and the token shown in the terminal.
@@ -268,14 +268,14 @@ How to connect to the PC server from EvenPptNotes installed as a package (.ehpk)
 
 ### Clicker mode (iPhone as a PC · Mac remote and air mouse)
 
-EvenPptBridge → **PC link** tab → **Clicker mode**. The iPhone becomes a presentation remote for a PC or Mac. It works in PowerPoint and in any app that changes pages with Page Up / Page Down, such as Keynote, Google Slides, and PDF viewers.
+EvenPptBridge → **PC link** tab (needs **Settings → Use beta features**) → **Clicker mode**. The iPhone becomes a presentation remote for a PC or Mac. It works in PowerPoint and in any app that changes pages with Page Up / Page Down, such as Keynote, Google Slides, and PDF viewers.
 
-- **◀ Prev / Next ▶**: sends Page Up / Page Down
+- **Previous / Next**: sends Page Up / Page Down
 - **Air mouse**: while holding the button, turn the phone left/right and up/down to move the cursor (sensitivity slider)
 - **Trackpad**: drag to move the cursor, tap to click · **Click** button · **Blank screen** (B key)
 - Prev and Next on the Apple Watch and a **Bluetooth presenter** paired with the iPhone also go to the computer in clicker mode
 - **Go to number** (#): enter a slide number to jump there. In the Present tab the monitor slide and glasses notes move (to the next visible slide if that one is hidden). In clicker mode the number + Enter is sent to the computer, so a PowerPoint, Keynote, or Google Slides show jumps to that slide
-- **▲ Notes / Notes ▼**: when the glasses notes of the current slide have two or more pages, the clicker screen also shows note buttons and the page count (for example 1/3) (on the Apple Watch, use the Digital Crown)
+- **Notes up / down**: when the glasses notes of the current slide have two or more pages, the clicker screen also shows note buttons and the page count (for example 1/3) (on the Apple Watch, use the Digital Crown)
 - **Also move the presentation slide and glasses notes** (on by default): Prev and Next in the clicker also move the slide, monitor, and glasses notes of the Present tab in EvenPptBridge
 
 An iPhone app cannot act as a USB keyboard or mouse or as a Bluetooth mouse, so you have to run **the helper app EvenPptClicker on the computer**. It receives the commands and produces the real key and mouse input.
@@ -347,14 +347,16 @@ EvenPptNotes plugin (`plugin/src/`)
 - `store.ts`: stores opened files on the phone (IndexedDB)
 
 EvenPptBridge (`ios-bridge/Bridge/`)
-- `BridgeApp.swift`: tabs (Present · PC link), entry point for opening files
-- `Presenter.swift`, `PresenterView.swift`: presentation file, slide position, plugin connection (8792), the Present tab screen
+- `BridgeApp.swift`: entry point, tabs (Present, plus PC link when beta features are on), opening files
+- `SettingsView.swift`: settings sheet (keep screen on, background, beta features, log)
+- `Presenter.swift`, `PresenterView.swift`: presentation file, slide position, plugin connection (8792), the Present screen
 - `Pptx.swift`, `PptxRenderer.swift`: reads .pptx notes, makes slide images
 - `ExternalDisplay.swift`: external monitor screen
 - `WatchLink.swift`: communication with the Apple Watch
 - `PresenterKeys.swift`: Bluetooth presenter keys, iOS 27 external display registration
 - `GotoSlide.swift`: go to slide number
 - `Relay.swift`, `KeepAlive.swift`: USB relay (8790 · 8791), background keep-alive
+- `PCLinkView.swift`: PC link tab (server mode · clicker mode)
 - `Clicker.swift`, `ClickerView.swift`: clicker mode (USB 8793 · Bluetooth LE)
 
 PPT Remote (`ios-bridge/Watch/`)
@@ -417,17 +419,17 @@ EvenPptNotes에는 모드가 세 가지 있습니다.
 
 EvenPptBridge가 .pptx를 직접 읽어서, Even G2나 EvenPptNotes 없이도 폰에서 노트를 보며 발표할 수 있습니다.
 
-1. EvenPptBridge **발표** 탭의 **열기** 버튼으로 .pptx 또는 .pdf를 고릅니다. 파일 앱이나 공유 시트에서 파일을 길게 눌러 **EvenPptBridge로 열기**를 골라도 됩니다.
+1. EvenPptBridge **발표** 화면 오른쪽 위의 **파일 열기**(폴더 아이콘)로 .pptx 또는 .pdf를 고릅니다. 파일 앱이나 공유 시트에서 파일을 길게 눌러 **EvenPptBridge로 열기**를 골라도 됩니다.
 2. .pptx를 열면 슬라이드 제목과 노트가 바로 나오고, 앱이 슬라이드 그림을 만듭니다. 그림이 준비되면 폰 미리보기(지금 · 다음 슬라이드)와 외장 모니터에 쓰입니다.
-3. ◀ 이전 · 다음 ▶, Apple Watch, 블루투스 프레젠터로 넘깁니다. 폰 화면에는 지금 슬라이드의 노트 전체가 나옵니다(길면 스크롤).
+3. **이전** · **다음**, Apple Watch, 블루투스 프레젠터로 넘깁니다. 폰 화면에는 지금 슬라이드의 노트 전체가 나옵니다(길면 스크롤).
 
 - 숨긴 슬라이드는 빼고 보여 줍니다.
 - 슬라이드 그림은 iOS에 내장된 Office 문서 미리보기로 그리므로 PowerPoint와 모양이 조금 다를 수 있습니다. 그림을 만들지 못하면 노트만 보여 줍니다(기록에 안내가 남습니다).
 - 정확한 화면이 필요하면 **.pptx를 먼저 열고, 같은 발표의 .pdf를 이어서** 여세요. PDF가 슬라이드 화면을, .pptx가 노트를 맡습니다. PDF 쪽수가 .pptx의 전체 슬라이드 수 또는 숨김을 뺀 수와 같아야 하고, 다르면 다른 발표로 보고 .pptx 노트를 내려놓습니다. 반대로 .pptx를 새로 열면 이전 PDF는 내려놓습니다.
 - .pdf만 열면 슬라이드 화면만 나옵니다. PDF 메모를 노트로 읽는 기능은 EvenPptNotes 쪽에만 있습니다.
-- ▲ 노트 · 노트 ▼ 버튼은 안경 노트 페이지를 넘기는 버튼이라 EvenPptNotes가 연결돼 있을 때만 켜집니다.
+- **노트** 위·아래 버튼은 안경 노트 페이지를 넘기는 버튼이라, EvenPptNotes가 연결돼 있고 지금 슬라이드의 노트가 2쪽 이상일 때만 나옵니다.
 - 마지막에 연 파일과 위치를 기억해서, 앱을 다시 열면 그대로 시작합니다.
-- **화면 꺼지지 않음**을 켜면 발표 중 폰이 자동으로 잠기지 않습니다. 외장 모니터가 연결돼 있으면 항상 켜집니다.
+- 왼쪽 위 톱니바퀴를 누르면 **설정**이 열립니다. **화면 꺼지지 않음**을 켜면 발표 중 폰이 자동으로 잠기지 않습니다(외장 모니터가 연결돼 있으면 항상 켜짐). 설정에는 **백그라운드에서 계속 실행**, **베타 기능 사용**(PC 연결 탭 표시, "PC · Mac 연결 (베타)" 참고), **기록**도 있습니다.
 - 나중에 Even 앱에서 EvenPptNotes를 열면 자동으로 연결되고, 그때부터는 EvenPptNotes가 위치의 기준이 됩니다.
 
 ## PDF 하나로 슬라이드 + 노트 (PDF 메모)
@@ -454,9 +456,9 @@ iPhone을 USB-C·HDMI 어댑터로 모니터나 프로젝터에 연결하면 **E
 
 1. EvenPptBridge를 설치합니다(아래 "EvenPptBridge 설치" 참고, 0.2.0 이상).
 2. Even 앱 EvenPptNotes에서 📂로 발표 .pptx와 .pdf를 엽니다.
-3. EvenPptBridge를 열면 EvenPptNotes가 PDF를 자동으로 Bridge에 넘깁니다. Bridge의 **열기** 버튼으로 .pdf나 .pptx를 직접 열어도 됩니다(안경 없이 쓰는 방법은 위 "EvenPptBridge만으로 발표하기").
+3. EvenPptBridge를 열면 EvenPptNotes가 PDF를 자동으로 Bridge에 넘깁니다. Bridge의 **파일 열기**로 .pdf나 .pptx를 직접 열어도 됩니다(안경 없이 쓰는 방법은 위 "EvenPptBridge만으로 발표하기").
 4. 모니터를 연결하고 **EvenPptBridge를 화면에 띄운 채** 발표합니다. 모니터가 연결돼 있는 동안에는 폰이 자동으로 잠기지 않습니다.
-   - 폰: ◀ 이전 · 다음 ▶ · ▲ 노트 · 노트 ▼, 지금 슬라이드와 다음 슬라이드 미리보기
+   - 폰: 이전 · 다음 · 노트 위·아래, 지금 슬라이드와 다음 슬라이드 미리보기
    - 안경: 탭·링·폰 버튼 어디서 넘겨도 모니터 슬라이드와 안경 노트가 같이 넘어갑니다.
 
 - 위치의 기준은 EvenPptNotes입니다. Bridge 버튼은 EvenPptNotes에 명령을 보내고, EvenPptNotes가 숨긴 슬라이드를 건너뛰며 넘긴 결과를 모니터에 보냅니다.
@@ -565,7 +567,7 @@ PC나 Mac과 연결해서 쓰는 기능은 모두 **베타**입니다. 기본 �
 | **클리커 모드** | iPhone을 PC·Mac의 발표 리모컨 + 공중 마우스로 | EvenPptClicker (Mac · Windows) |
 
 - EvenPptNotes에서 PC 연결 모드를 쓰려면 설정(⚙︎)에서 **베타 기능 사용**을 켜고 모드를 **PC 연결**로 바꿉니다. 서버가 띄운 QR로 열면 자동으로 PC 연결 모드가 됩니다.
-- EvenPptBridge에서는 **PC 연결** 탭에 **서버 모드**(USB 중계)와 **클리커 모드**가 있습니다.
+- EvenPptBridge에서는 먼저 **설정(톱니바퀴) → 베타 기능 사용**을 켭니다. 그러면 **PC 연결** 탭이 나타나고, 그 안에 **서버 모드**(USB 중계)와 **클리커 모드**가 있습니다. 꺼져 있는 동안에는 탭이 보이지 않고, 중계 포트와 클리커의 USB·블루투스 연결도 열지 않습니다.
 
 ### Mac PowerPoint와 연동하기 (PC 연결 모드)
 
@@ -600,11 +602,11 @@ PC나 Mac과 연결해서 쓰는 기능은 모두 **베타**입니다. 기본 �
 
 - 노트북 서버는 USB로 연결된 iPhone을 자동으로 찾아, EvenPptBridge(폰의 8791 포트)로 연결을 2개 미리 열어 둡니다.
 - 플러그인은 저장된 서버 주소로 연결이 안 되면 `http://127.0.0.1:8790`(EvenPptBridge)을 자동으로 시도합니다. 설정의 **USB 보조 앱 주소 넣기** 버튼으로 직접 지정할 수도 있습니다.
-- EvenPptBridge는 무음 오디오를 재생해서, Even 앱이 화면 앞에 있는 동안에도 멈추지 않습니다. 앱 안의 "백그라운드에서 계속 실행"이 켜져 있어야 합니다.
+- EvenPptBridge는 무음 오디오를 재생해서, Even 앱이 화면 앞에 있는 동안에도 멈추지 않습니다. 앱 설정의 **백그라운드에서 계속 실행**이 켜져 있어야 합니다.
 
 #### 발표할 때 순서
 
-1. iPhone에서 **EvenPptBridge**를 열고 **PC 연결** 탭 → **서버 모드**를 고릅니다. "중계 포트: 열림"이 보이면 됩니다.
+1. iPhone에서 **EvenPptBridge**를 열고 **설정 → 베타 기능 사용**을 켠 뒤 **PC 연결** 탭 → **서버 모드**를 고릅니다. "중계 포트: 열림"이 보이면 됩니다.
 2. iPhone을 노트북에 USB로 연결합니다. 처음 연결할 때는 폰에서 "이 컴퓨터 신뢰"를 누릅니다.
 3. 노트북에서 서버를 실행합니다(`./start.sh`). 터미널에 `[usb] iPhone 연결됨`, `[usb] 보조 앱 연결됨`이 나오면 준비가 끝난 것입니다.
 4. Even 앱에서 EvenPptNotes를 엽니다. 처음 한 번은 설정에서 **베타 기능 사용**을 켜고 모드를 **PC 연결**로 바꾼 뒤, 서버 주소 `http://127.0.0.1:8790`과 터미널에 표시된 토큰을 입력합니다.
@@ -638,14 +640,14 @@ QR로 여는 대신 패키지(.ehpk)로 설치한 EvenPptNotes에서 PC 서버�
 
 ### 클리커 모드 (iPhone을 PC·Mac 리모컨 + 공중 마우스로)
 
-EvenPptBridge → **PC 연결** 탭 → **클리커 모드**. iPhone이 PC·Mac의 발표 리모컨이 됩니다. PowerPoint뿐 아니라 Keynote · Google Slides · PDF 뷰어 등 Page Up / Page Down 키로 넘기는 앱에서 됩니다.
+EvenPptBridge → **PC 연결** 탭(**설정 → 베타 기능 사용** 필요) → **클리커 모드**. iPhone이 PC·Mac의 발표 리모컨이 됩니다. PowerPoint뿐 아니라 Keynote · Google Slides · PDF 뷰어 등 Page Up / Page Down 키로 넘기는 앱에서 됩니다.
 
-- **◀ 이전 / 다음 ▶**: Page Up / Page Down 키를 보냅니다
+- **이전 / 다음**: Page Up / Page Down 키를 보냅니다
 - **공중 마우스**: 버튼을 누르고 있는 동안 폰을 좌우·위아래로 돌리면 커서가 움직입니다 (감도 슬라이더)
 - **트랙패드**: 끌면 커서 이동, 탭하면 클릭 · **클릭** 버튼 · **화면 가리기**(B 키)
 - Apple Watch의 이전·다음, 아이폰에 연결한 **블루투스 프레젠터**도 클리커 모드에서는 PC·Mac으로 갑니다
 - **번호로 이동** (#): 슬라이드 번호를 넣으면 바로 이동합니다. 발표 탭에서는 모니터 슬라이드·안경 노트가(숨긴 슬라이드면 다음 보이는 슬라이드로), 클리커 모드에서는 PC에 번호 + Enter를 보내 PowerPoint·Keynote·Google Slides 발표가 그 슬라이드로 갑니다
-- **▲ 노트 / 노트 ▼**: 지금 슬라이드의 안경 노트가 2쪽 이상이면 클리커 화면에도 노트 넘기기 버튼과 쪽수(예: 노트 1/3)가 나옵니다 (Apple Watch는 디지털 크라운)
+- **노트 위 / 아래**: 지금 슬라이드의 안경 노트가 2쪽 이상이면 클리커 화면에도 노트 넘기기 버튼과 쪽수(예: 노트 1/3)가 나옵니다 (Apple Watch는 디지털 크라운)
 - **발표 슬라이드·안경 노트도 같이 넘기기**(기본 켜짐): 클리커의 이전·다음이 PC와 함께 EvenPptBridge 발표 탭의 슬라이드·모니터·안경 노트도 넘깁니다
 
 iPhone 앱은 USB 키보드·마우스나 블루투스 마우스가 될 수 없어서, **컴퓨터에 보조 앱 EvenPptClicker**를 실행해야 합니다. 이 앱이 명령을 받아 실제 키·마우스 입력을 만듭니다.
@@ -716,14 +718,16 @@ EvenPptNotes 플러그인 (`plugin/src/`)
 - `store.ts`: 연 파일을 폰에 저장 (IndexedDB)
 
 EvenPptBridge (`ios-bridge/Bridge/`)
-- `BridgeApp.swift`: 탭 구성(발표 · PC 연결), 파일 열기 진입점
-- `Presenter.swift`, `PresenterView.swift`: 발표 파일 · 슬라이드 위치 · 플러그인 연결(8792), 발표 탭 화면
+- `BridgeApp.swift`: 진입점, 탭 구성(발표, 베타 기능을 켜면 PC 연결 추가), 파일 열기
+- `SettingsView.swift`: 설정 시트(화면 꺼지지 않음 · 백그라운드 · 베타 기능 · 기록)
+- `Presenter.swift`, `PresenterView.swift`: 발표 파일 · 슬라이드 위치 · 플러그인 연결(8792), 발표 화면
 - `Pptx.swift`, `PptxRenderer.swift`: .pptx 노트 읽기, 슬라이드 그림 만들기
 - `ExternalDisplay.swift`: 외장 모니터 화면
 - `WatchLink.swift`: Apple Watch와 주고받기
 - `PresenterKeys.swift`: 블루투스 프레젠터 키, iOS 27 외장 모니터 등록
 - `GotoSlide.swift`: 번호로 이동
 - `Relay.swift`, `KeepAlive.swift`: USB 중계(8790 · 8791), 백그라운드 유지
+- `PCLinkView.swift`: PC 연결 탭(서버 모드 · 클리커 모드)
 - `Clicker.swift`, `ClickerView.swift`: 클리커 모드(USB 8793 · 블루투스 LE)
 
 PPT 리모컨 (`ios-bridge/Watch/`)
@@ -788,17 +792,17 @@ EvenPptNotes には 3 つのモードがあります。
 
 EvenPptBridge が .pptx を直接読むので、Even G2 や EvenPptNotes がなくても、スマホでノートを見ながら発表できます。
 
-1. EvenPptBridge の**発表**タブで **開く** (열기) ボタンをタップし、.pptx または .pdf を選びます。ファイルアプリや共有シートでファイルを長押しして **EvenPptBridge で開く**を選んでもかまいません。
+1. EvenPptBridge の**発表**画面で、右上の **ファイルを開く** (フォルダのアイコン) をタップし、.pptx または .pdf を選びます。ファイルアプリや共有シートでファイルを長押しして **EvenPptBridge で開く**を選んでもかまいません。
 2. .pptx を開くとスライドのタイトルとノートがすぐに表示され、アプリがスライド画像を作り始めます。画像ができると、スマホのプレビュー (現在 · 次のスライド) と外部モニターに使われます。
-3. ◀ 前へ · 次へ ▶、Apple Watch、Bluetooth プレゼンターで送ります。スマホ画面には現在のスライドのノート全体が表示されます (長い場合はスクロール)。
+3. **前へ** · **次へ**、Apple Watch、Bluetooth プレゼンターで送ります。スマホ画面には現在のスライドのノート全体が表示されます (長い場合はスクロール)。
 
 - 非表示スライドは除いて表示します。
 - スライド画像は iOS 内蔵の Office 文書プレビューで描くため、PowerPoint と見た目が少し違うことがあります。画像を作れなかった場合はノートだけを表示します (記録に案内が残ります)。
 - 正確な画面が必要な場合は、**先に .pptx を開き、続けて同じ発表の .pdf** を開いてください。PDF がスライド画面を、.pptx がノートを担当します。PDF のページ数は、.pptx の全スライド数か、非表示を除いた数のどちらかと同じでなければなりません。違う場合は別の発表とみなして .pptx のノートを外します。逆に、新しく .pptx を開くと以前の PDF は外します。
 - .pdf だけを開いた場合はスライド画面だけが表示されます。PDF の注釈をノートとして読む機能は EvenPptNotes 側にしかありません。
-- ▲ ノート · ノート ▼ ボタンはメガネのノートのページを送るボタンなので、EvenPptNotes が接続されているときだけ有効になります。
+- **ノート**の上・下ボタンはメガネのノートのページを送るボタンなので、EvenPptNotes が接続されていて、現在のスライドのノートが 2 ページ以上あるときだけ表示されます。
 - 最後に開いたファイルと位置を覚えていて、アプリを開き直すとそこから始まります。
-- **画面をオフにしない**をオンにすると、発表中にスマホが自動ロックされません。外部モニターの接続中は常にオンです。
+- 左上の歯車をタップすると**設定**が開きます。**画面をオフにしない**をオンにすると、発表中にスマホが自動ロックされません (外部モニターの接続中は常にオン)。設定には**バックグラウンドで実行し続ける**、**ベータ機能を使う** (PC 接続タブを表示、「PC · Mac 接続 (ベータ)」を参照)、**記録**もあります。
 - あとで Even アプリで EvenPptNotes を開くと自動的に接続され、それ以降は EvenPptNotes が位置の基準になります。
 
 ## PDF ひとつでスライド + ノート (PDF の注釈)
@@ -825,9 +829,9 @@ iPhone を USB-C・HDMI アダプターでモニターやプロジェクター�
 
 1. EvenPptBridge をインストールします (下の「EvenPptBridge のインストール」参照、0.2.0 以降)。
 2. Even アプリの EvenPptNotes で、📂 から発表の .pptx と .pdf を開きます。
-3. EvenPptBridge を開くと、EvenPptNotes が PDF を自動的に Bridge に渡します。Bridge の **開く** (열기) ボタンで .pdf や .pptx を直接開くこともできます (メガネなしで使う方法は上の「EvenPptBridge だけで発表する」)。
+3. EvenPptBridge を開くと、EvenPptNotes が PDF を自動的に Bridge に渡します。Bridge の **ファイルを開く**で .pdf や .pptx を直接開くこともできます (メガネなしで使う方法は上の「EvenPptBridge だけで発表する」)。
 4. モニターを接続し、**EvenPptBridge を画面に表示したまま**発表します。モニターの接続中はスマホが自動ロックされません。
-   - スマホ: ◀ 前へ · 次へ ▶ · ▲ ノート · ノート ▼、現在と次のスライドのプレビュー
+   - スマホ: 前へ · 次へ · ノートの上・下、現在と次のスライドのプレビュー
    - メガネ: タップ・リング・スマホのボタンのどれで送っても、モニターのスライドとメガネのノートが一緒に進みます。
 
 - 位置の基準は EvenPptNotes です。Bridge のボタンは EvenPptNotes に命令を送り、EvenPptNotes が非表示スライドを飛ばして送った結果をモニターに送ります。
@@ -936,7 +940,7 @@ PC や Mac と接続して使う機能はすべて**ベータ**です。既定�
 | **クリッカーモード** | iPhone を PC・Mac の発表リモコン + エアマウスに | EvenPptClicker (Mac · Windows) |
 
 - EvenPptNotes で PC 接続モードを使うには、設定 (⚙︎) で **ベータ機能を使う** (베타 기능 사용) をオンにし、モードを **PC 接続** (PC 연결) にします。サーバーが表示した QR コードから開くと、自動的に PC 接続モードになります。
-- EvenPptBridge では、**PC 接続**タブに**サーバーモード** (USB 中継) と**クリッカーモード**があります。
+- EvenPptBridge では、まず**設定 (歯車) → ベータ機能を使う**をオンにします。すると **PC 接続**タブが現れ、その中に**サーバーモード** (USB 中継) と**クリッカーモード**があります。オフの間はタブが表示されず、中継ポートもクリッカーの USB・Bluetooth 接続も開きません。
 
 ### Mac の PowerPoint と連携する (PC 接続モード)
 
@@ -971,11 +975,11 @@ PC や Mac と接続して使う機能はすべて**ベータ**です。既定�
 
 - ノート PC のサーバーは USB でつながった iPhone を自動的に見つけ、EvenPptBridge (スマホの 8791 番ポート) への接続を 2 本あらかじめ開いておきます。
 - プラグインは、保存されたサーバーアドレスに接続できない場合、`http://127.0.0.1:8790` (EvenPptBridge) を自動的に試します。設定の **USB 補助アプリのアドレスを入れる** (USB 보조 앱 주소 넣기) ボタンで直接指定することもできます。
-- EvenPptBridge は無音のオーディオを再生するので、Even アプリが前面にある間も停止しません。アプリ内の「バックグラウンドで実行し続ける」がオンになっている必要があります。
+- EvenPptBridge は無音のオーディオを再生するので、Even アプリが前面にある間も停止しません。アプリの設定の**バックグラウンドで実行し続ける**がオンになっている必要があります。
 
 #### 発表するときの手順
 
-1. iPhone で **EvenPptBridge** を開き、**PC 接続**タブ → **サーバーモード**を選びます。「中継ポート: 開いています」と出れば準備完了です。
+1. iPhone で **EvenPptBridge** を開き、**設定 → ベータ機能を使う**をオンにしてから、**PC 接続**タブ → **サーバーモード**を選びます。「中継ポート: 開いています」と出れば準備完了です。
 2. iPhone をノート PC に USB でつなぎます。初めて接続するときは、スマホで「このコンピュータを信頼」をタップします。
 3. ノート PC でサーバーを起動します (`./start.sh`)。ターミナルに `[usb] iPhone 연결됨`、`[usb] 보조 앱 연결됨` と出れば準備完了です。
 4. Even アプリで EvenPptNotes を開きます。初回だけ、設定で **ベータ機能を使う**をオンにしてモードを **PC 接続**に変え、サーバーアドレス `http://127.0.0.1:8790` とターミナルに表示されたトークンを入力します。
@@ -1009,14 +1013,14 @@ QR コードから開く代わりに、パッケージ (.ehpk) でインスト�
 
 ### クリッカーモード (iPhone を PC・Mac のリモコン + エアマウスに)
 
-EvenPptBridge → **PC 接続**タブ → **クリッカーモード**。iPhone が PC・Mac の発表リモコンになります。PowerPoint のほか、Keynote · Google スライド · PDF ビューアーなど、Page Up / Page Down キーでページを送るアプリで使えます。
+EvenPptBridge → **PC 接続**タブ (**設定 → ベータ機能を使う**が必要) → **クリッカーモード**。iPhone が PC・Mac の発表リモコンになります。PowerPoint のほか、Keynote · Google スライド · PDF ビューアーなど、Page Up / Page Down キーでページを送るアプリで使えます。
 
-- **◀ 前へ / 次へ ▶**: Page Up / Page Down キーを送ります
+- **前へ / 次へ**: Page Up / Page Down キーを送ります
 - **エアマウス**: ボタンを押している間、スマホを左右・上下に回すとカーソルが動きます (感度スライダー)
 - **トラックパッド**: ドラッグでカーソル移動、タップでクリック · **クリック**ボタン · **画面を隠す** (B キー)
 - Apple Watch の前へ・次へ、iPhone に接続した **Bluetooth プレゼンター**も、クリッカーモードでは PC・Mac に送られます
 - **番号で移動** (#): スライド番号を入れるとすぐに移動します。発表タブではモニターのスライドとメガネのノートが移動し (非表示スライドの場合は次に表示されるスライドへ)、クリッカーモードでは PC に番号 + Enter を送って PowerPoint · Keynote · Google スライドの発表をそのスライドに移動させます
-- **▲ ノート / ノート ▼**: 現在のスライドのメガネ用ノートが 2 ページ以上あると、クリッカー画面にもノート送りのボタンとページ数 (例: 1/3) が出ます (Apple Watch ではデジタルクラウン)
+- **ノートの上 / 下**: 現在のスライドのメガネ用ノートが 2 ページ以上あると、クリッカー画面にもノート送りのボタンとページ数 (例: 1/3) が出ます (Apple Watch ではデジタルクラウン)
 - **発表スライドとメガネのノートも一緒に送る** (既定でオン): クリッカーの前へ・次へが、PC と一緒に EvenPptBridge の発表タブのスライド・モニター・メガネのノートも送ります
 
 iPhone アプリは USB キーボード・マウスや Bluetooth マウスにはなれないので、**コンピューターで補助アプリ EvenPptClicker** を実行する必要があります。このアプリが命令を受けて、実際のキー・マウス入力を作ります。
@@ -1088,14 +1092,16 @@ EvenPptNotes プラグイン (`plugin/src/`)
 - `store.ts`: 開いたファイルをスマホに保存 (IndexedDB)
 
 EvenPptBridge (`ios-bridge/Bridge/`)
-- `BridgeApp.swift`: タブ構成 (発表 · PC 接続)、ファイルを開く入口
-- `Presenter.swift`, `PresenterView.swift`: 発表ファイル · スライド位置 · プラグイン接続 (8792)、発表タブの画面
+- `BridgeApp.swift`: 入口、タブ構成 (発表、ベータ機能をオンにすると PC 接続を追加)、ファイルを開く
+- `SettingsView.swift`: 設定シート (画面をオフにしない · バックグラウンド · ベータ機能 · 記録)
+- `Presenter.swift`, `PresenterView.swift`: 発表ファイル · スライド位置 · プラグイン接続 (8792)、発表画面
 - `Pptx.swift`, `PptxRenderer.swift`: .pptx のノートを読む、スライド画像を作る
 - `ExternalDisplay.swift`: 外部モニターの画面
 - `WatchLink.swift`: Apple Watch との通信
 - `PresenterKeys.swift`: Bluetooth プレゼンターのキー、iOS 27 の外部モニター登録
 - `GotoSlide.swift`: 番号で移動
 - `Relay.swift`, `KeepAlive.swift`: USB 中継 (8790 · 8791)、バックグラウンド維持
+- `PCLinkView.swift`: PC 接続タブ (サーバーモード · クリッカーモード)
 - `Clicker.swift`, `ClickerView.swift`: クリッカーモード (USB 8793 · Bluetooth LE)
 
 PPTリモコン (`ios-bridge/Watch/`)

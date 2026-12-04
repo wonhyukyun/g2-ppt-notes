@@ -52,6 +52,20 @@ final class Relay: ObservableObject {
         }
     }
 
+    /// 베타 기능(PC 연결)을 끄면 중계 포트를 닫는다. 이어져 있던 연결은 끊는다
+    func stop() {
+        q.async {
+            guard self.pluginListener != nil || self.uplinkListener != nil else { return }
+            self.pluginListener?.cancel(); self.uplinkListener?.cancel()
+            self.pluginListener = nil; self.uplinkListener = nil
+            self.waiting.forEach { $0.cancel() }
+            self.waiting.removeAll()
+            let idle = self.idle
+            idle.forEach { self.closeUplink($0) }
+            self.publish()
+        }
+    }
+
     // MARK: - 리스너 (루프백 전용)
 
     private func listen(_ port: UInt16, name: String, onConn: @escaping (NWConnection) -> Void) -> NWListener? {
