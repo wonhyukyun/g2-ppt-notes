@@ -896,7 +896,21 @@ if (!isLocal) {
 
 addLog('모드: ' + MODE_LABEL[MODE]);
 render();
-if (isFile) { void restoreFiles(); monitor!.start(); }
+// 개발 서버(npm run dev)에서만: ?devFile=경로[,경로] 로 그 파일을 열고 시작 (시뮬레이터 시험 · 스토어 스크린샷용)
+// import.meta.env.DEV 는 배포 빌드에서 false 로 바뀌어 이 코드가 빠진다
+async function openDevFiles(list: string) {
+  const files = await Promise.all(list.split(',').map(async (u) => {
+    const r = await fetch(u);
+    if (!r.ok) throw new Error(`${u}: ${r.status}`);
+    return new File([await r.blob()], decodeURIComponent(u.split('/').pop() ?? u));
+  }));
+  await openFiles(files);
+}
+const devFile = import.meta.env.DEV ? qs.get('devFile') : null;
+if (isFile) {
+  void (devFile ? openDevFiles(devFile).catch((e) => addLog('devFile: ' + (e as Error).message)) : restoreFiles());
+  monitor!.start();
+}
 else if (isGoogle) void loadGoogle();
 else {
   if (!TOKEN) addLog('토큰 없음: 설정에서 서버 주소와 토큰을 입력하세요');

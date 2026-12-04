@@ -1,14 +1,15 @@
 {
   "name": "g2-ppt-notes-plugin",
   "private": true,
-  "version": "0.9.3",
+  "version": "0.9.4",
   "type": "module",
   "scripts": {
     "dev": "vite --host",
     "build": "tsc --noEmit && vite build",
     "test": "node --test test/",
     "simulate": "evenhub-simulator http://localhost:8790/",
-    "pack": "npm run build && node pack.mjs"
+    "pack": "npm run build && node pack.mjs",
+    "pack:public": "VITE_FALLBACK_SERVER= npm run build && node pack.mjs --public"
   },
   "dependencies": {
     "@evenrealities/even_hub_sdk": "^0.0.16",

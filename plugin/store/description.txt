@@ -1,0 +1,23 @@
+발표자 노트를 G2 안경에 띄워, 청중을 보면서 발표하세요.
+
+• 폰에 받아 둔 .pptx를 열면 슬라이드마다 발표자 노트가 안경에 나옵니다. 인터넷 없이 됩니다.
+• .pdf를 함께 열면 폰 화면에 슬라이드를 띄워 미러링할 수 있습니다. PDF 하나만 있어도 페이지 메모(주석)를 노트로 씁니다.
+• R1 링이나 안경 터치패드로 슬라이드와 노트 쪽을 넘깁니다. 긴 노트는 안경 화면에 맞게 자동으로 나눕니다.
+• 한 줄 글자 수와 쪽당 줄 수를 안경 화면에 맞게 조정할 수 있습니다.
+• 외장 모니터 발표: 보조 iPhone 앱 EvenPptBridge와 함께 쓰면 모니터에는 슬라이드만, 안경에는 노트가 나옵니다 (EvenPptBridge는 GitHub의 소스로 직접 설치).
+• 베타: Mac PowerPoint 연동, Google Slides 노트.
+
+파일과 설정은 폰에만 저장되고, 개발자에게 보내는 정보는 없습니다.
+
+Show your speaker notes on G2 glasses and keep your eyes on the audience.
+
+• Open a .pptx saved on your phone and each slide's speaker notes appear on the glasses. No internet needed.
+• Open a .pdf too to show the slides on the phone screen for mirroring. With only a PDF, its page comments become the notes.
+• Change slides and note pages with the R1 ring or the glasses touchpad. Long notes are split to fit the display.
+• Adjust characters per line and lines per page to fit the glasses display.
+• External monitor: with the companion iPhone app EvenPptBridge, the monitor shows only the slides and the glasses show the notes (EvenPptBridge is installed from source on GitHub).
+• Beta: PowerPoint on a Mac, Google Slides notes.
+
+Files and settings stay on your phone. Nothing is sent to the developer.
+
+https://github.com/wonhyukyun/g2-ppt-notes

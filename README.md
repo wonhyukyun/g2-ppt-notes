@@ -309,7 +309,8 @@ cd plugin
 npm test                 # line wrapping / pagination · .pptx reading · PDF comment tests
 npm run build            # builds plugin/dist (served by the PC server)
 npm run simulate         # opens the official Even Hub simulator (the PC server must be running)
-npm run pack             # builds the .ehpk package
+npm run pack             # builds the .ehpk package (adds your own addresses from app.local.json)
+npm run pack:public      # builds ppt-notes-public.ehpk for public release (without app.local.json and .env.local)
 ```
 
 The app icons come from `art/icon.svg` (iPhone · Watch) and `art/icon-mac.svg` (Mac · Windows). After editing them, run `art/build-icons.sh` to regenerate the PNG and ICO files of each app (macOS, needs the Xcode command line tools and python3).
@@ -324,6 +325,14 @@ cd plugin && npx evenhub login
 ```bash
 cd plugin && npm run pack && npx evenhub create ppt-notes.ehpk --name "EvenPptNotes" --tagline "PPT 노트를 안경에" --icon icon.png
 ```
+
+To publish for everyone, upload a package made with `npm run pack:public` (it stops if the build still contains an address from `app.local.json` or `.env.local`):
+
+```bash
+cd plugin && npm run pack:public && npx evenhub upload ppt-notes-public.ehpk -m "<changelog>"
+```
+
+`npx evenhub promote <version> --to beta` puts a version on the beta channel. Public release is requested in the Even Hub portal (https://hub.evenrealities.com → app → Builds).
 
 A plugin installed as a package starts in the default "Files on phone" mode. To connect it to the PC server, see "Using the PC server from a packaged plugin" under "PC · Mac link (beta)".
 
@@ -680,7 +689,8 @@ cd plugin
 npm test                 # 줄바꿈/페이지 나누기 · .pptx 읽기 · PDF 메모 테스트
 npm run build            # plugin/dist 생성 (서버가 이 폴더를 서빙)
 npm run simulate         # 공식 Even Hub 시뮬레이터로 열기 (PC 서버가 켜져 있어야 함)
-npm run pack             # .ehpk 패키지 생성
+npm run pack             # .ehpk 패키지 생성 (app.local.json의 내 주소 포함)
+npm run pack:public      # 공개 배포용 ppt-notes-public.ehpk 생성 (app.local.json · .env.local 제외)
 ```
 
 앱 아이콘은 `art/icon.svg`(iPhone · Watch)와 `art/icon-mac.svg`(Mac · Windows)가 원본입니다. 고친 뒤 `art/build-icons.sh`를 실행하면 각 앱의 PNG · ICO가 다시 만들어집니다(macOS, Xcode 명령줄 도구와 python3 필요).
@@ -695,6 +705,14 @@ cd plugin && npx evenhub login
 ```bash
 cd plugin && npm run pack && npx evenhub create ppt-notes.ehpk --name "EvenPptNotes" --tagline "PPT 노트를 안경에" --icon icon.png
 ```
+
+모두에게 공개할 때는 `npm run pack:public`으로 만든 패키지를 올리세요(`app.local.json` · `.env.local`의 주소가 빌드에 남아 있으면 멈춥니다).
+
+```bash
+cd plugin && npm run pack:public && npx evenhub upload ppt-notes-public.ehpk -m "<변경 내용>"
+```
+
+`npx evenhub promote <버전> --to beta`로 베타 채널에 올리고, 공개는 Even Hub 포털(https://hub.evenrealities.com → 앱 → Builds)에서 신청합니다.
 
 패키지로 설치한 플러그인은 기본인 "폰의 파일" 모드로 시작합니다. PC 서버에 연결하려면 "PC · Mac 연결 (베타)"의 "패키지로 설치한 플러그인에서 PC 서버 쓰기"를 보세요.
 
@@ -1054,7 +1072,8 @@ cd plugin
 npm test                 # 改行/ページ分割 · .pptx の読み込み · PDF 注釈のテスト
 npm run build            # plugin/dist を生成 (PC サーバーがこのフォルダを配信)
 npm run simulate         # 公式 Even Hub シミュレーターで開く (PC サーバーの起動が必要)
-npm run pack             # .ehpk パッケージを生成
+npm run pack             # .ehpk パッケージを生成 (app.local.json の自分のアドレスを含む)
+npm run pack:public      # 公開配布用の ppt-notes-public.ehpk を生成 (app.local.json · .env.local を除く)
 ```
 
 アプリアイコンの元データは `art/icon.svg` (iPhone · Watch) と `art/icon-mac.svg` (Mac · Windows) です。直したあと `art/build-icons.sh` を実行すると、各アプリの PNG · ICO が作り直されます (macOS、Xcode コマンドラインツールと python3 が必要)。
@@ -1069,6 +1088,14 @@ cd plugin && npx evenhub login
 ```bash
 cd plugin && npm run pack && npx evenhub create ppt-notes.ehpk --name "EvenPptNotes" --tagline "PPT 노트를 안경에" --icon icon.png
 ```
+
+一般公開するときは、`npm run pack:public` で作ったパッケージをアップロードしてください (`app.local.json` · `.env.local` のアドレスがビルドに残っていると止まります)。
+
+```bash
+cd plugin && npm run pack:public && npx evenhub upload ppt-notes-public.ehpk -m "<変更内容>"
+```
+
+`npx evenhub promote <バージョン> --to beta` でベータチャンネルに載せ、公開は Even Hub ポータル (https://hub.evenrealities.com → アプリ → Builds) から申請します。
 
 パッケージでインストールしたプラグインは、既定の「スマホのファイル」モードで始まります。PC サーバーに接続するには、「PC · Mac 接続 (ベータ)」の「パッケージでインストールしたプラグインから PC サーバーを使う」を見てください。
 
