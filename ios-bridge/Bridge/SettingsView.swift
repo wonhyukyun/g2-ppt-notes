@@ -9,6 +9,7 @@ struct SettingsView: View {
     @Binding var beta: Bool
     @Environment(\.dismiss) private var dismiss
 
+
     private var version: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "-"
     }
@@ -47,6 +48,9 @@ struct SettingsView: View {
                 } footer: {
                     Text("PC·Mac과 연결하는 ‘PC 연결’ 탭(USB 중계 · 클리커 모드)이 나타납니다. 베타 기능은 동작이 바뀔 수 있습니다.")
                 }
+
+                // 개발자 응원 팁 (앱 내 결제)
+                TipSection()
 
                 Section {
                     NavigationLink(L("기록")) { LogView(relay: relay) }

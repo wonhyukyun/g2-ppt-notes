@@ -28,3 +28,4 @@ plugin/.env.local
 **/.omc/
 .DS_Store
 *.log
+clicker-mac/build-release/

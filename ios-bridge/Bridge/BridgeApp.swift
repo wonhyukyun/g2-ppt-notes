@@ -30,6 +30,7 @@ struct BridgeApp: App {
                     keepAlive.onLog = { relay.note($0) }
                     presenter.onLog = { relay.note($0) }
                     clicker.onLog = { relay.note($0) }
+                    TipJar.shared.start()
                     presenter.start()
                     ExternalDisplay.shared.start()
                     WatchLink.shared.start()

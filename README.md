@@ -286,21 +286,23 @@ An iPhone app cannot act as a USB keyboard or mouse or as a Bluetooth mouse, so 
 
 When both USB and Bluetooth are connected, only USB is used.
 
-#### Mac: `clicker-mac/`
-1. Build: `cd clicker-mac && xcodegen generate && xcodebuild -scheme EvenPptClicker -configuration Release -derivedDataPath build build`
-2. Move `build/Build/Products/Release/EvenPptClicker.app` to the Applications folder and run it → a cursor icon appears in the menu bar
-3. First time only: menu bar icon → **Open Accessibility settings** → turn on EvenPptClicker. Allow Bluetooth too
-4. Plug in a USB cable (the first time, tap "Trust This Computer" on the iPhone), or let it connect over Bluetooth automatically
-- If "Last input" in the menu changes but no key is pressed and the cursor does not move, **Accessibility permission is missing**. macOS silently drops input created without it. Run `tccutil reset Accessibility com.aikamisama.evenpptclicker` and reopen the app to get the permission prompt.
-- The project signs the app with a developer certificate so the permission survives rebuilds (with ad-hoc signing the permission is lost on every build). Set your own team in `clicker-mac/project.yml`.
+#### Mac
+1. Download `EvenPptClicker-mac-<version>.zip` from [Releases](https://github.com/wonhyukyun/g2-ppt-notes/releases) (macOS 13 or later, Apple silicon and Intel)
+2. Unzip it, move **EvenPptClicker.app** to the Applications folder, and open it → a cursor icon appears in the menu bar
+3. The app is not notarized, so macOS blocks it the first time. Open **System Settings → Privacy & Security** and click **Open Anyway**
+4. First time only: menu bar icon → **Open Accessibility settings** → turn on EvenPptClicker. Allow Bluetooth too
+5. Plug in a USB cable (the first time, tap "Trust This Computer" on the iPhone), or let it connect over Bluetooth automatically
+- If "Last input" in the menu changes but no key is pressed and the cursor does not move, **Accessibility permission is missing**. macOS silently drops input created without it. Run `tccutil reset Accessibility com.aikamisama.evenpptclicker` and reopen the app to get the permission prompt. Do the same after installing a new version.
 - Received commands are logged to `~/Library/Logs/EvenPptClicker.log` (for troubleshooting).
+- Building from source (`clicker-mac/`): `cd clicker-mac && xcodegen generate && xcodebuild -scheme EvenPptClicker -configuration Release -derivedDataPath build build`, then use `build/Build/Products/Release/EvenPptClicker.app`. The project signs with a developer certificate so the permission survives rebuilds (with ad-hoc signing it is lost on every build). Set your own team in `clicker-mac/project.yml`.
 
-#### Windows: `clicker-windows/`
-1. Build (.NET 8 SDK): `cd clicker-windows && dotnet publish -c Release` → a single `bin/Release/net8.0-windows10.0.19041.0/win-x64/publish/EvenPptClicker.exe` (about 78 MB, runs without installing .NET)
-2. Run the exe on Windows 10 (2004) or later → an icon appears in the taskbar notification area (right-click = status and quit)
+#### Windows
+1. Download `EvenPptClicker-windows-x64-<version>.exe` from [Releases](https://github.com/wonhyukyun/g2-ppt-notes/releases) (a single file of about 78 MB, runs without installing .NET)
+2. Run it on Windows 10 (2004) or later → an icon appears in the taskbar notification area (right-click = status and quit). The exe is not code-signed, so if SmartScreen warns you, choose **More info → Run anyway**
 3. USB: the **Apple Devices** app (or iTunes) must be installed for the iPhone to be recognized
 4. Bluetooth: the PC needs Bluetooth LE. iOS advertising may not be visible to Windows while the app is in the background, so keep EvenPptBridge in front when connecting for the first time
 - ⚠ The Windows app has only been build-checked on a Mac and has not yet been tested on real Windows
+- Building from source (`clicker-windows/`, .NET 8 SDK): `cd clicker-windows && dotnet publish -c Release` → `bin/Release/net8.0-windows10.0.19041.0/win-x64/publish/EvenPptClicker.exe`
 
 ## Development
 
@@ -667,20 +669,23 @@ iPhone 앱은 USB 키보드·마우스나 블루투스 마우스가 될 수 없�
 
 USB와 블루투스가 둘 다 붙어 있으면 USB로만 보냅니다.
 
-#### Mac: `clicker-mac/`
-1. 빌드: `cd clicker-mac && xcodegen generate && xcodebuild -scheme EvenPptClicker -configuration Release -derivedDataPath build build`
-2. `build/Build/Products/Release/EvenPptClicker.app`을 응용 프로그램 폴더로 옮겨 실행 → 메뉴 막대에 커서 아이콘
-3. 처음 한 번: 메뉴 막대 아이콘 → **손쉬운 사용 권한 열기** → EvenPptClicker 켜기. 블루투스 권한도 허용
-4. USB 케이블을 꽂거나(처음엔 iPhone에서 "이 컴퓨터 신뢰"), 블루투스로 자동 연결
-- 메뉴 막대에 "마지막 입력"은 바뀌는데 키가 안 눌리고 커서가 안 움직이면 **손쉬운 사용 권한이 없는 것**입니다. 권한 없이 만든 입력은 macOS가 조용히 버립니다. `tccutil reset Accessibility com.aikamisama.evenpptclicker` 후 앱을 다시 열면 권한 창이 뜹니다.
-- 프로젝트는 개발자 인증서로 앱에 서명하므로 다시 빌드해도 권한이 유지됩니다 (임시 서명이면 빌드할 때마다 권한이 풀림). `clicker-mac/project.yml`의 팀을 내 것으로 바꾸세요.
+#### Mac
+1. [Releases](https://github.com/wonhyukyun/g2-ppt-notes/releases)에서 `EvenPptClicker-mac-<버전>.zip`을 받습니다 (macOS 13 이상, Apple 실리콘 · Intel)
+2. 압축을 풀어 **EvenPptClicker.app**을 응용 프로그램 폴더로 옮기고 실행 → 메뉴 막대에 커서 아이콘
+3. 공증을 받지 않은 앱이라 처음에는 macOS가 막습니다. **시스템 설정 → 개인정보 보호 및 보안**에서 **그래도 열기**를 누르세요
+4. 처음 한 번: 메뉴 막대 아이콘 → **손쉬운 사용 권한 열기** → EvenPptClicker 켜기. 블루투스 권한도 허용
+5. USB 케이블을 꽂거나(처음엔 iPhone에서 "이 컴퓨터 신뢰"), 블루투스로 자동 연결
+- 메뉴 막대에 "마지막 입력"은 바뀌는데 키가 안 눌리고 커서가 안 움직이면 **손쉬운 사용 권한이 없는 것**입니다. 권한 없이 만든 입력은 macOS가 조용히 버립니다. `tccutil reset Accessibility com.aikamisama.evenpptclicker` 후 앱을 다시 열면 권한 창이 뜹니다. 새 버전을 설치한 뒤에도 같은 방법으로 다시 허용하세요.
 - 받은 명령은 `~/Library/Logs/EvenPptClicker.log`에 남습니다 (문제 확인용).
+- 소스에서 빌드(`clicker-mac/`): `cd clicker-mac && xcodegen generate && xcodebuild -scheme EvenPptClicker -configuration Release -derivedDataPath build build` 후 `build/Build/Products/Release/EvenPptClicker.app`을 씁니다. 프로젝트는 개발자 인증서로 서명해서 다시 빌드해도 권한이 유지됩니다 (임시 서명이면 빌드할 때마다 권한이 풀림). `clicker-mac/project.yml`의 팀을 내 것으로 바꾸세요.
 
-#### Windows: `clicker-windows/`
-1. 빌드(.NET 8 SDK): `cd clicker-windows && dotnet publish -c Release` → `bin/Release/net8.0-windows10.0.19041.0/win-x64/publish/EvenPptClicker.exe` 하나 (약 78MB, .NET 설치 없이 실행)2. Windows 10(2004) 이상에서 exe 실행 → 작업 표시줄 알림 영역에 아이콘 (우클릭 = 상태·종료)
+#### Windows
+1. [Releases](https://github.com/wonhyukyun/g2-ppt-notes/releases)에서 `EvenPptClicker-windows-x64-<버전>.exe`를 받습니다 (약 78MB 파일 하나, .NET 설치 없이 실행)
+2. Windows 10(2004) 이상에서 실행 → 작업 표시줄 알림 영역에 아이콘 (우클릭 = 상태·종료). 코드 서명이 없어 SmartScreen 경고가 나오면 **추가 정보 → 실행**을 누르세요
 3. USB: **Apple Devices** 앱(또는 iTunes)이 설치돼 있어야 iPhone을 인식합니다
 4. 블루투스: PC에 블루투스 LE가 있어야 합니다. iOS는 앱이 뒤에 있으면 Windows에 광고가 보이지 않을 수 있어서, 처음 연결할 때는 EvenPptBridge를 앞에 띄워 두세요
 - ⚠ Windows 앱은 Mac에서 빌드만 확인했고 실제 Windows에서는 아직 시험하지 않았습니다
+- 소스에서 빌드(`clicker-windows/`, .NET 8 SDK): `cd clicker-windows && dotnet publish -c Release` → `bin/Release/net8.0-windows10.0.19041.0/win-x64/publish/EvenPptClicker.exe`
 
 ## 개발
 
@@ -1049,21 +1054,23 @@ iPhone アプリは USB キーボード・マウスや Bluetooth マウスには
 
 USB と Bluetooth の両方がつながっている場合は、USB だけで送ります。
 
-#### Mac: `clicker-mac/`
-1. ビルド: `cd clicker-mac && xcodegen generate && xcodebuild -scheme EvenPptClicker -configuration Release -derivedDataPath build build`
-2. `build/Build/Products/Release/EvenPptClicker.app` をアプリケーションフォルダに移して実行 → メニューバーにカーソルのアイコン
-3. 初回のみ: メニューバーのアイコン → **アクセシビリティ設定を開く** → EvenPptClicker をオン。Bluetooth も許可
-4. USB ケーブルを挿す (初回は iPhone で「このコンピュータを信頼」) か、Bluetooth で自動接続
-- メニューの「最後の入力」は変わるのにキーが押されずカーソルも動かない場合は、**アクセシビリティの権限がありません**。権限なしで作った入力は macOS が黙って捨てます。`tccutil reset Accessibility com.aikamisama.evenpptclicker` のあとアプリを開き直すと、権限の確認画面が出ます。
-- プロジェクトはデベロッパ証明書でアプリに署名するので、ビルドし直しても権限が保たれます (アドホック署名だとビルドのたびに権限が外れます)。`clicker-mac/project.yml` のチームを自分のものに変えてください。
+#### Mac
+1. [Releases](https://github.com/wonhyukyun/g2-ppt-notes/releases) から `EvenPptClicker-mac-<バージョン>.zip` をダウンロードします (macOS 13 以降、Apple シリコン · Intel)
+2. 解凍して **EvenPptClicker.app** をアプリケーションフォルダに移し、開きます → メニューバーにカーソルのアイコン
+3. 公証を受けていないアプリなので、初回は macOS がブロックします。**システム設定 → プライバシーとセキュリティ**で**このまま開く**をクリックしてください
+4. 初回のみ: メニューバーのアイコン → **アクセシビリティ設定を開く** → EvenPptClicker をオン。Bluetooth も許可
+5. USB ケーブルを挿す (初回は iPhone で「このコンピュータを信頼」) か、Bluetooth で自動接続
+- メニューの「最後の入力」は変わるのにキーが押されずカーソルも動かない場合は、**アクセシビリティの権限がありません**。権限なしで作った入力は macOS が黙って捨てます。`tccutil reset Accessibility com.aikamisama.evenpptclicker` のあとアプリを開き直すと、権限の確認画面が出ます。新しいバージョンをインストールしたあとも同じ方法で許可し直してください。
 - 受け取った命令は `~/Library/Logs/EvenPptClicker.log` に残ります (問題確認用)。
+- ソースからビルド (`clicker-mac/`): `cd clicker-mac && xcodegen generate && xcodebuild -scheme EvenPptClicker -configuration Release -derivedDataPath build build` のあと `build/Build/Products/Release/EvenPptClicker.app` を使います。プロジェクトはデベロッパ証明書で署名するので、ビルドし直しても権限が保たれます (アドホック署名だとビルドのたびに権限が外れます)。`clicker-mac/project.yml` のチームを自分のものに変えてください。
 
-#### Windows: `clicker-windows/`
-1. ビルド (.NET 8 SDK): `cd clicker-windows && dotnet publish -c Release` → `bin/Release/net8.0-windows10.0.19041.0/win-x64/publish/EvenPptClicker.exe` ひとつ (約 78 MB、.NET のインストールなしで実行可)
-2. Windows 10 (2004) 以降で exe を実行 → タスクバーの通知領域にアイコン (右クリック = 状態・終了)
+#### Windows
+1. [Releases](https://github.com/wonhyukyun/g2-ppt-notes/releases) から `EvenPptClicker-windows-x64-<バージョン>.exe` をダウンロードします (約 78 MB のファイルひとつ、.NET のインストールなしで実行可)
+2. Windows 10 (2004) 以降で実行 → タスクバーの通知領域にアイコン (右クリック = 状態・終了)。コード署名がないため SmartScreen の警告が出たら、**詳細情報 → 実行**を選んでください
 3. USB: iPhone を認識するには **Apple Devices** アプリ (または iTunes) のインストールが必要です
 4. Bluetooth: PC に Bluetooth LE が必要です。iOS はアプリが背面にあると Windows からアドバタイズが見えないことがあるので、初めて接続するときは EvenPptBridge を前面に出しておいてください
 - ⚠ Windows アプリは Mac でビルドを確認しただけで、実際の Windows ではまだテストしていません
+- ソースからビルド (`clicker-windows/`、.NET 8 SDK): `cd clicker-windows && dotnet publish -c Release` → `bin/Release/net8.0-windows10.0.19041.0/win-x64/publish/EvenPptClicker.exe`
 
 ## 開発
 

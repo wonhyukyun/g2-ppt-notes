@@ -1,0 +1,92 @@
+{
+  "identifier": "5C1E7A10",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "1100",
+      "familyShareable": false,
+      "internalID": "67400000001",
+      "localizations": [
+        {
+          "description": "개발자를 응원하는 팁",
+          "displayName": "커피 한 잔",
+          "locale": "ko"
+        },
+        {
+          "description": "A tip to support the developer",
+          "displayName": "A coffee",
+          "locale": "en_US"
+        },
+        {
+          "description": "開発者を応援するチップ",
+          "displayName": "コーヒー1杯",
+          "locale": "ja"
+        }
+      ],
+      "productID": "com.aikamisama.g2pptbridge.tip.coffee",
+      "referenceName": "Tip coffee",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "3300",
+      "familyShareable": false,
+      "internalID": "67400000002",
+      "localizations": [
+        {
+          "description": "개발자를 응원하는 팁",
+          "displayName": "케이크 한 조각",
+          "locale": "ko"
+        },
+        {
+          "description": "A tip to support the developer",
+          "displayName": "A slice of cake",
+          "locale": "en_US"
+        },
+        {
+          "description": "開発者を応援するチップ",
+          "displayName": "ケーキ1切れ",
+          "locale": "ja"
+        }
+      ],
+      "productID": "com.aikamisama.g2pptbridge.tip.cake",
+      "referenceName": "Tip cake",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "5500",
+      "familyShareable": false,
+      "internalID": "67400000003",
+      "localizations": [
+        {
+          "description": "개발자를 응원하는 팁",
+          "displayName": "도시락",
+          "locale": "ko"
+        },
+        {
+          "description": "A tip to support the developer",
+          "displayName": "A lunch box",
+          "locale": "en_US"
+        },
+        {
+          "description": "開発者を応援するチップ",
+          "displayName": "お弁当",
+          "locale": "ja"
+        }
+      ],
+      "productID": "com.aikamisama.g2pptbridge.tip.lunch",
+      "referenceName": "Tip lunch",
+      "type": "Consumable"
+    }
+  ],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "ko",
+    "_storefront": "KOR",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

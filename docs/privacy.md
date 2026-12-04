@@ -32,7 +32,7 @@ None of these connections go to the developer. Google's handling of your Google 
 
 ## Companion apps
 
-- **EvenPptBridge** (iPhone) opens the files you choose, shows slides on an external display, and talks to the plugin and to PPT Remote over connections inside your own devices (the same phone, USB, Bluetooth, and Apple Watch). It keeps a short diagnostic log on the phone that you can share yourself from Settings → Log.
+- **EvenPptBridge** (iPhone) opens the files you choose, shows slides on an external display, and talks to the plugin and to PPT Remote over connections inside your own devices (the same phone, USB, Bluetooth, and Apple Watch). It keeps a short diagnostic log on the phone that you can share yourself from Settings → Log. Optional tips in Settings are In-App Purchases processed by Apple; the developer does not receive your payment details or identity.
 - **EvenPptClicker** (Mac · Windows) turns commands from your iPhone into key and mouse input on your own computer. It needs the operating system's accessibility (input control) permission for that purpose only.
 
 ## Children
@@ -85,7 +85,7 @@ EvenPptNotes는 Even Realities G2 안경에 발표자 노트를 보여 주는 Ev
 
 ## 보조 앱
 
-- **EvenPptBridge**(iPhone)는 이용자가 고른 파일을 열고 외장 모니터에 슬라이드를 보여 주며, 이용자 자신의 기기 안(같은 폰, USB, 블루투스, Apple Watch)에서만 플러그인 · PPT 리모컨과 주고받습니다. 문제 확인용 기록을 폰에 짧게 남기며, 이용자가 설정 → 기록에서 직접 공유할 수 있습니다.
+- **EvenPptBridge**(iPhone)는 이용자가 고른 파일을 열고 외장 모니터에 슬라이드를 보여 주며, 이용자 자신의 기기 안(같은 폰, USB, 블루투스, Apple Watch)에서만 플러그인 · PPT 리모컨과 주고받습니다. 문제 확인용 기록을 폰에 짧게 남기며, 이용자가 설정 → 기록에서 직접 공유할 수 있습니다. 설정의 팁(선택)은 Apple이 처리하는 앱 내 결제이며, 개발자는 이용자의 결제 정보나 신원을 받지 않습니다.
 - **EvenPptClicker**(Mac · Windows)는 iPhone에서 온 명령을 이용자 컴퓨터의 키 · 마우스 입력으로 바꿉니다. 이 목적으로만 운영체제의 손쉬운 사용(입력 제어) 권한이 필요합니다.
 
 ## 아동

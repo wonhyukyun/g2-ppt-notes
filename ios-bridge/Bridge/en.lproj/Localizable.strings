@@ -122,3 +122,15 @@
 "이전" = "Previous";
 "트랙패드" = "Trackpad";
 "파일 열기" = "Open File";
+"커피 한 잔" = "A coffee";
+"케이크 한 조각" = "A slice of cake";
+"도시락" = "A lunch box";
+"%@ 팁 보내기, %@" = "Send a tip: %1$@, %2$@";
+"지금은 팁을 불러올 수 없습니다." = "Tips can't be loaded right now.";
+"개발자 응원하기" = "Support the Developer";
+"이 앱은 무료입니다. 팁은 기능을 열지 않으며, 앱을 계속 만드는 데 쓰입니다." = "This app is free. Tips don't unlock any features; they help keep the app going.";
+"고맙습니다!" = "Thank you!";
+"확인" = "OK";
+"보내 주신 팁은 앱을 계속 만드는 데 큰 힘이 됩니다." = "Your tip helps keep the app going.";
+"결제하지 못했습니다" = "Purchase Failed";
+"결제를 확인하지 못했습니다. 잠시 뒤 다시 시도해 주세요." = "The purchase couldn't be verified. Please try again later.";
